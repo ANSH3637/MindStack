@@ -74,11 +74,11 @@ ansh3637-mindstack/
                 └── axiosClient.js
 
 
-mindStack 🧠💻
+# mindStack 🧠💻
 
 mindStack is a full-stack competitive programming platform designed to help developers master Data Structures and Algorithms. It allows users to solve coding problems in C++, Java, and JavaScript with real-time compilation, test case validation, and AI-powered assistance.
 
-🚀 Features
+## 🚀 Features
 
 Multi-Language Support: Run code in C++, Java, and JavaScript.
 
@@ -92,7 +92,7 @@ Submission History: Track runtime, memory usage, and pass/fail status of previou
 
 Filtering System: Filter problems by difficulty (Easy, Medium, Hard), tags, and status.
 
-🛠️ Tech Stack
+## 🛠️ Tech Stack
 Frontend
 
 React.js (Vite)
@@ -117,77 +117,59 @@ Judge0 API (Code Compilation)
 
 Google Gemini API (AI Chat)
 
-🔧 Installation & Setup
+## 🔧 Installation & Setup
 
 This project uses a monorepo structure. Ensure you have Node.js and MongoDB installed.
 
 1. Clone the Repository
 
 code
-
+```
 git clone https://github.com/yourusername/MindStack.git
-
 cd mindStack
+```
 
-3. Backend Setup
-   
+2. Backend Setup
+```   
 cd backend
-
 npm install
-
+```
 Create a .env file in the backend directory:
-
+```
 PORT=
-
 DB_CONNECT_STRING=""
-
 JWT_KEY=""
-
 REDIS_PASS =""
-
 REDIS_HOST=''
-
 REDIS_PORT=
-
 JUDGE0_KEY=""
-
 GEMINI_KEY=""
-
 CLOUDINARY_CLOUD_NAME=""
-
 CLOUDINARY_API_KEY=
-
 CLOUDINARY_API_SECRET=""
+```
 
 Start the server:
-
 code
-
+```
 node index.js
-
+```
 3. Frontend Setup
 
 Open a new terminal:
-
-code
-
+```
 cd frontend
-
 npm install
-
+```
 Create a .env file in the frontend directory:
-
-code
-
+```
 VITE_API_URL=http://localhost:3000
-
+```
 Start the client:
-
-code
-
+```
 npm run dev
-
-📚 Technical Deep Dive: The Compiler Bridge
+```
+## 📚 Technical Deep Dive: The Compiler Bridge
 
 Building a LeetCode clone involves bridging the gap between a user's high-level logic and a raw compiler (Judge0). Below is a detailed explanation of the challenges faced during development and the standards established for this project.
 
@@ -209,6 +191,7 @@ It compares the exact text output (stdout) with the expected output.
 If anything is missing (a library, a semicolon, a newline handling), it fails.
 
 2. Troubleshooting Common Errors
+   
 Error A: "Vector not understood" (C++)
 
 The Reality: You wrote vector<int> v;.
@@ -261,16 +244,13 @@ Meaning: Length is 5, elements are 10, 20...
 
 Why? In C++, you can simply do:
 
-code
-
 C++
-
-int n; cin >> n;
-
+```
+int n;
+cin >> n;
 vector<int> arr(n);
-
 for(int i=0; i<n; i++) cin >> arr[i];
-
+```
 If input is Two Numbers:
 
 Input: 10 20
@@ -309,77 +289,46 @@ Output: -3 (Just the raw result)
 
 JavaScript Reference Solution:
 
-code
-
 JavaScript
-
+```
 const fs = require("fs");
-
 // ALWAYS use this to read input. Handles newlines and multi-spaces safely.
-
 const input = fs.readFileSync(0, "utf-8").trim().split(/\s+/);
-
 // Parse your variables
-
 const a = parseInt(input[0]);
-
 const b = parseInt(input[1]);
-
 console.log(a - b);
-
+```
 C++ Reference Solution:
 
-code
-
 C++
-
+```
 #include <iostream>
-
 #include <vector>
-
 #include <algorithm>
-
 // Always include these
-
 using namespace std;
-
 int main() {
-
     int a, b;
-    
     if (cin >> a >> b) {
-    
         cout << a - b;
-    
     }
     return 0;
-
 }
-
+```
 Java Reference Solution:
 
-code
-
 Java
-
+```
 import java.util.Scanner;
-
 public class Main {
-   
     public static void main(String[] args) {
-    
         Scanner sc = new Scanner(System.in);
-        
         if(sc.hasNextInt()) {
-        
             int a = sc.nextInt();
-            
             int b = sc.nextInt();
-            
             System.out.println(a - b);
-        
         }
-    
     }
-
 }
+```
